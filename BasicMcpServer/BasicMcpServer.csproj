@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Target .NET 9 (LTS) — MCP SDK requires .NET 8+ -->
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Console app that stays alive and communicates over stdio -->
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      ModelContextProtocol  — the official .NET MCP SDK from Anthropic.
+      It provides:
+        • IHost / DI integration (AddMcpServer)
+        • Stdio transport (WithStdioServerTransport)
+        • Attribute-based tool discovery ([McpServerToolType], [McpServerTool])
+      Check https://www.nuget.org/packages/ModelContextProtocol for the latest version.
+    -->
+    <PackageReference Include="ModelContextProtocol" Version="0.2.0-preview.3" />
+
+    <!--
+      Microsoft.Extensions.Hosting gives us the generic Host builder,
+      which wires up DI, configuration, and lifetime management.
+    -->
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.0" />
+  </ItemGroup>
+
+</Project>
